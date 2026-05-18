@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Dewi ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animasi Hati Melayang di Background */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart-particle {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 75, 110, 0.4);
+            animation: animateHeart 20s linear infinite;
+            bottom: -150px;
+            clip-path: path('M12 4.419c-2.826-5.695-11.999-4.064-11.999 2.708 0 5.749 11.145 12.655 11.999 13.444 1.054-.936 11.999-7.654 11.999-13.444 0-6.79-9.201-8.381-11.999-2.708z');
+        }
+
+        @keyframes animateHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Kotak Utama */
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 75, 110, 0.15);
+            text-align: center;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s ease;
+        }
+
+        .gif-container {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            height: 100%;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-yes {
+            background-color: #ff4b6e;
+            color: white;
+            flex: 1;
+        }
+
+        .btn-yes:hover {
+            background-color: #ff2a53;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #f0f0f0;
+            color: #666;
+            flex: 1;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        audio {
+            display: none;
+        }
+
+        .music-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="music-toggle" onclick="toggleMusic()">
+        🎵 <span id="musicStatus">Putar Musik</span>
+    </button>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        
+        <div id="page1" class="page active">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/gYg7v64W9SIAAAAi/cute-bear.gif" alt="Cute Bear">
+            </div>
+            <h1>Halo Sayang... ❤️</h1>
+            <p>Aku punya sesuatu yang spesial buat kamu. Tolong dibuka dan dibaca sampai akhir ya, Dewi.. ✨</p>
+            <button class="btn btn-yes" onclick="nextPage(2)">Buka Sekarang</button>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/z4_pS-9bX70AAAAi/mochi-peach.gif" alt="Mochi Peach">
+            </div>
+            <h1>Pertanyaan Serius! 🤔</h1>
+            <p>Dewi, jawab jujur ya: Kamu sayang gak sama aku?</p>
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="nextPage(3)">Sayang Banget! 🥰</button>
+                <button class="btn btn-no" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Enggak 😜</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/X39bID_X6g8AAAAi/love-bear.gif" alt="Love Bear">
+            </div>
+            <h1>Yeay! Aku Juga Sayang Banget! 💖</h1>
+            <p style="text-align: left; font-size: 14px;">
+                Makasih ya udah selalu ada buat aku, sabar ngadepin aku, dan bikin hari-hariku jadi jauh lebih indah. <br><br>
+                Website sederhana ini sengaja aku bikin khusus buat kamu, <b>Dewi Cantik</b>. Semoga bisa bikin kamu senyum hari ini! I love you so much. 🌹✨
+            </p>
+            <button class="btn btn-yes" onclick="resetPage()">Mulai Lagi ❤️</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Membuat partikel hati di background
+        const heartsBg = document.getElementById('heartsBg');
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const size = Math.random() * 20 + 15;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.animationDelay = `${Math.random() * 15}s`;
+            heart.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            heartsBg.appendChild(heart);
+        }
+
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            if(pageNumber === 2) {
+                document.getElementById('bgMusic').play().then(() => {
+                    document.getElementById('musicStatus').innerText = "Jeda Musik";
+                }).catch(e => console.log("Musik butuh klik pertama"));
+            }
+        }
+
+        function resetPage() { nextPage(1); }
+
+        // Fitur tombol "Enggak" yang otomatis kabur
+        function moveButton() {
+            const btnNo = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btnNo.clientWidth - 40);
+            const y = Math.random() * (window.innerHeight - btnNo.clientHeight - 40);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${Math.max(10, x)}px`;
+            btnNo.style.top = `${Math.max(10, y)}px`;
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const status = document.getElementById('musicStatus');
+            if (music.paused) { music.play(); status.innerText = "Jeda Musik"; } 
+            else { music.pause(); status.innerText = "Putar Musik"; }
+        }
+    </script>
+</body>
+</html>
